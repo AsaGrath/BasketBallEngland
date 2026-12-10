@@ -1,7 +1,7 @@
 Feature: BasketBallEngland
 
   Scenario: Create account
-    Given I am on the registration page
+    Given I have a new chrome window
+    Given I navigate to "file:///C:/Testautomation/Register/Register.html"
     When I enter registration details
-    And i confirm the registration
-    Then the account is created
+    Then I am on the page with title "Basketball England Members Area"
