@@ -2,6 +2,32 @@ Feature: BasketBallEngland
 
   Scenario: Create account
     Given I have a new chrome window
-    Given I navigate to "file:///C:/Testautomation/Register/Register.html"
-    When I enter registration details
+    Given I navigate to url "file:///C:/Testautomation/Register/Register.html"
+    When I enter "01011990" in the field dateOfBirth
+    When I enter "John" in the field firstName
+    When I enter "Doe" in the field lastName
+    When I enter "johndoe@mail.com" in the field email
+    When I enter "johndoe@mail.com" in the field confirmEmail
+    When I enter "Abcd123!" in the field password
+    When I enter "Abcd123!" in the field confirmPassword
+    When I click in the box Terms and Conditions
+    When I click in the box age over eighteen
+    When I click in the box Code of Ethics and Conduct
+    When I click in the box Confirm and Join
     Then I am on the page with title "Basketball England Members Area"
+
+  Scenario: Create account - missing lastName
+    Given I have a new chrome window
+    Given I navigate to url "file:///C:/Testautomation/Register/Register.html"
+    When I enter "01011990" in the field dateOfBirth
+    When I enter "John" in the field firstName
+    When I enter "" in the field lastName
+    When I enter "johndoe@mail.com" in the field email
+    When I enter "johndoe@mail.com" in the field confirmEmail
+    When I enter "Abcd123!" in the field password
+    When I enter "Abcd123!" in the field confirmPassword
+    When I click in the box Terms and Conditions
+    When I click in the box age over eighteen
+    When I click in the box Code of Ethics and Conduct
+    When I click in the box Confirm and Join
+    Then I get a message "Last Name is required"
