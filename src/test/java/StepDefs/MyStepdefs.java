@@ -46,8 +46,6 @@ public class MyStepdefs {
 // men det blir ju också fel iom att uppgiften är att registrera användare
 
 
-
-
     @When("I enter {string} in the field firstName")
     public void iEnterInTheFieldFirstName(String firstName) {
         driver.findElement(By.id("member_firstname")).sendKeys(firstName);
@@ -105,25 +103,35 @@ public class MyStepdefs {
     public void iClickInTheBoxConfirmAndJoin() {
         driver.findElement(By.cssSelector("[value='CONFIRM AND JOIN']")).click();
     }
+
     @Then("I am on the page with title {string}")
     public void iAmOnThePageWithTitle(String expected) {
         String actual = driver.getTitle();
         assertEquals(expected, actual);
     }
+
     @Then("I get a message {string}")
     public void iGetAMessage(String expected) {
-        String actual=driver.findElement(By.className("field-validation-error")).getText();
+        String actual = driver.findElement(By.cssSelector(".field-validation-error[data-valmsg-for='Surname']")).getText();
         assertEquals(expected, actual);
+    }
 
+    @Then("I get a error message {string}")
+    public void iGetAErrorMessage(String expected) {
+        String actual = driver.findElement(By.cssSelector(".field-validation-error[data-valmsg-for='ConfirmPassword']")).getText();
+        assertEquals(expected, actual);
+    }
+
+    @Then("I get a faulty message {string}")
+    public void iGetAFaultyMessage(String expected) {
+        String actual = driver.findElement(By.cssSelector(".field-validation-error[data-valmsg-for='TermsAccept']")).getText();
+        assertEquals(expected, actual);
 
     }
 
-
-
-
-
-     /*  @After
+    @After
     public void tearDown() {
         driver.close();
-    }*/
+    }
+
 }
