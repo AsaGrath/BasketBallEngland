@@ -1,7 +1,6 @@
 package StepDefs;
 
 import io.cucumber.java.After;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -10,6 +9,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import static org.junit.Assert.assertEquals;
 
@@ -17,8 +20,127 @@ public class MyStepdefs {
 
     private WebDriver driver;
 
+    @Given("I have started {string} and go to url {string}")
+    public void iHaveStartedBrowserAndGoToUrl(String browser, String url) {
+        if (browser.equals("Chrome")) {
+            driver = new ChromeDriver();
+        } else if (browser.equals("Edge")) {
+            driver = new EdgeDriver();
+        }
+        driver.get(url);
+    }
 
- /*   @When("I enter registration details")
+    @Given("I enter date {string} in the field date of birth")
+    public void iEnterDateInTheFieldDateOfBirth(String date) {
+        sendKeys(By.className("custom-date"), date);
+    }
+
+    @When("I enter {string} and {string} in the fields name")
+    public void iEnterFirstNameAndLastNameInTheFields(String firstName, String lastName) {
+        sendKeys(By.id("member_firstname"), firstName);
+        // driver.findElement(By.id("member_firstname")).sendKeys(firstName);
+        sendKeys(By.id("member_lastname"), lastName);
+        // driver.findElement(By.id("member_lastname")).sendKeys(lastName);
+
+    }
+
+    @When("I enter {string} and {string} in the fields email")
+    public void iEnterEmailAndConfirmEmail(String email, String confirmEmail) {
+        sendKeys(By.id("member_emailaddress"), email);
+        //driver.findElement(By.id("member_emailaddress")).sendKeys(email);
+        sendKeys(By.id("member_confirmemailaddress"), confirmEmail);
+        // driver.findElement(By.id("member_confirmemailaddress")).sendKeys(confirmEmail);
+
+    }
+
+
+    @When("I enter {string} and {string} in the fields password")
+    public void iEnterEmailAndConfirmEmailInTheFieldsPassword(String password, String confirmPassword) {
+        sendKeys(By.id("signupunlicenced_password"), password);
+        //  driver.findElement(By.id("signupunlicenced_password")).sendKeys(password);
+        sendKeys(By.id("signupunlicenced_confirmpassword"), confirmPassword);
+        //driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys(confirmPassword);
+    }
+
+
+    @When("I have clicked in the boxes {string} {string} and {string}")
+    public void iHaveClickedInTheBoxesTermsAgeAndCodeOfEthics(String terms, String age, String codeOfEthics) {
+        if (terms.equals("clicked")) {
+            click(By.cssSelector("[for='sign_up_25']"));
+            //driver.findElement(By.cssSelector("[for='sign_up_25']")).click();
+        }
+        if (age.equals("clicked")) {
+            click(By.cssSelector("[for='sign_up_26']"));
+            // driver.findElement(By.cssSelector("[for='sign_up_26']")).click();
+        }
+        if (codeOfEthics.equals("clicked")) {
+            click(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
+            // driver.findElement(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
+        }
+    }
+
+    @When("I click in the box Confirm and Join")
+    public void iClickInTheBoxConfirmAndJoin() {
+        click(By.cssSelector("[value='CONFIRM AND JOIN']"));
+
+    }
+
+    @Then("I am on the page with title {string}")
+    public void iAmOnThePageWithTitle(String expected) {
+        String actual = driver.getTitle();
+        assertEquals(expected, actual);
+        System.out.println(expected);
+        System.out.println(actual);
+        //lägg till verifiering och kanske formulera om i så fall
+
+    }
+
+    @Then("I confirm the text {string} on the page")
+    public void i_confirm_the_text_on_the_page(String expected) {
+        String actual = driver.findElements(By.className("h2")).getLast().getText();
+        assertEquals(expected, actual);
+        System.out.println(expected);
+        System.out.println(actual);
+    }
+
+
+    @Then("the {string} displays the error {string}")
+    public void theFieldDisplaysTheErrorMessage(String field, String expected) {
+        String actual = driver.findElement(By.cssSelector(".field-validation-error[data-valmsg-for=" + field)).getText();
+        assertEquals(expected, actual);
+        System.out.println(expected);
+        System.out.println(actual);
+    }
+
+    @After
+    public void tearDown() {
+        driver.quit();
+    }
+
+
+    private void click(By by) {
+        (new WebDriverWait(driver, Duration.ofSeconds(10))).until(ExpectedConditions.
+                elementToBeClickable(by));
+
+        driver.findElement(by).click();
+    }
+
+    private void sendKeys(By by, String text) {
+        (new WebDriverWait(driver, Duration.ofSeconds(10))).until(ExpectedConditions.visibilityOfElementLocated(by));
+
+        driver.findElement(by).sendKeys(text);
+    }
+
+
+}
+
+
+
+
+
+
+
+/*   @When("I enter registration details")
     public void i_enter_registration_details() {
         driver.findElement(By.className("custom-date")).sendKeys("10101990");
         driver.findElement(By.id("member_firstname")).sendKeys("Anders");
@@ -33,74 +155,7 @@ public class MyStepdefs {
         driver.findElement(By.cssSelector("[value='CONFIRM AND JOIN']")).click();
     }*/
 
-
-  /*  @When("I enter {string} in the field firstName")
-    public void iEnterInTheFieldFirstName(String firstName) {
-        driver.findElement(By.id("member_firstname")).sendKeys(firstName);
-    }
-
-    @When("I enter {string} in the field lastName")
-    public void iEnterInTheFieldLastName(String lastName) {
-        driver.findElement(By.id("member_lastname")).sendKeys(lastName);
-    }
-
-    @When("I enter {string} in the field dateOfBirth")
-    public void iEnterInTheFieldDateOfBirth(String date) {
-        driver.findElement(By.className("custom-date")).sendKeys(date);
-    }*/
-
-  /*  @When("I enter {string} in the field email")
-    public void iEnterInTheFieldEmail(String email) {
-        driver.findElement(By.id("member_emailaddress")).sendKeys(email);
-    }
-
-    @When("I enter {string} in the field confirmEmail")
-    public void iEnterInTheFieldConfirmEmail(String confirmEmail) {
-        driver.findElement(By.id("member_confirmemailaddress")).sendKeys(confirmEmail);
-    }*/
-
-
-  /*  @When("I enter {string} in the field password")
-    public void iEnterInTheFieldPassword(String password) {
-        driver.findElement(By.id("signupunlicenced_password")).sendKeys(password);
-    }
-
-    @When("I enter {string} in the field confirmPassword")
-    public void iEnterInTheFieldConfirmPassword(String confirmPassword) {
-        driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys(confirmPassword);
-    }*/
-
-    @When("I click in the box Terms and Conditions")
-    public void iClickInTheBoxTermsAndConditions() {
-        driver.findElement(By.cssSelector("[for='sign_up_25']")).click();
-    }
-
-    @When("I click in the box age over eighteen")
-    public void iClickInTheBoxAgeOverEighteen() {
-        driver.findElement(By.cssSelector("[for='sign_up_26']")).click();
-    }
-
-
-    @When("I click in the box Code of Ethics and Conduct")
-    public void iClickInTheBoxCddeOfEthicsAndConduct() {
-        driver.findElement(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
-    }
-
-    @When("I click in the box Confirm and Join")
-    public void iClickInTheBoxConfirmAndJoin() {
-        driver.findElement(By.cssSelector("[value='CONFIRM AND JOIN']")).click();
-    }
-
-    @Then("I am on the page with title {string}")
-    public void iAmOnThePageWithTitle(String expected) {
-        String actual = driver.getTitle();
-        assertEquals(expected, actual);
-        System.out.println(expected);
-        System.out.println(actual);
-        //lägg till verifiering och kanske formulera om i så fall
-    }
-
-    @Then("I get a message {string}")
+ /*  @Then("I get a message {string}")
     public void iGetAMessage(String expected) {
         String actual = driver.findElement(By.cssSelector(".field-validation-error[data-valmsg-for='Surname']")).getText();
         assertEquals(expected, actual);
@@ -123,55 +178,8 @@ public class MyStepdefs {
         assertEquals(expected, actual);
         System.out.println(expected);
         System.out.println(actual);
-    }
+    }*/
 
-    @Given("I have started {string}")
-    public void iHaveStartedBrowser(String browser) {
-        driver = new ChromeDriver();
-    }
-
-    @Given("I go to {string}")
-    public void iGoToUrl(String url) {
-        driver.get(url);
-    }
-
-    @After
-    public void tearDown() {
-        driver.quit();
-    }
-
-    @When("I enter {string} and {string}")
-    public void iEnterEmailAndConfirmEmail(String email, String confirmEmail) {
-        driver.findElement(By.id("member_emailaddress")).sendKeys(email);
-        driver.findElement(By.id("member_confirmemailaddress")).sendKeys(confirmEmail);
-
-    }
-
-    @Given("I have started {string} and go to url {string}")
-    public void iHaveStartedBrowserAndGoToUrl(String browser, String url) {
-        if (browser.equals("Chrome")) {
-            driver = new ChromeDriver();
-        } else if (browser.equals("Edge")) {
-            driver = new EdgeDriver();
-        } else {
-            driver = new FirefoxDriver();
-        }
-        driver.get(url);
-
-    }
-
-    @Given("I enter date {string} in the field date of birth")
-    public void iEnterDateInTheFieldDateOfBirth(String date) {
-        driver.findElement(By.className("custom-date")).sendKeys(date);
-    }
-
-    @When("I enter {string} and {string} in the fields name")
-    public void iEnterFirstNameAndLastNameInTheFields(String firstName, String lastName) {
-        driver.findElement(By.id("member_firstname")).sendKeys(firstName);
-        driver.findElement(By.id("member_lastname")).sendKeys(lastName);
-
-    }
-}
 
 
 
