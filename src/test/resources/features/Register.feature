@@ -1,4 +1,4 @@
-Feature: BasketBallEngland
+Feature: Register BasketBallEngland
 
   Scenario: Create account
     Given I have started "Chrome" and go to url "file:///C:/Testautomation/Register/Register.html"

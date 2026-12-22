@@ -39,44 +39,32 @@ public class MyStepdefs {
     @When("I enter {string} and {string} in the fields name")
     public void iEnterFirstNameAndLastNameInTheFields(String firstName, String lastName) {
         sendKeys(By.id("member_firstname"), firstName);
-        // driver.findElement(By.id("member_firstname")).sendKeys(firstName);
         sendKeys(By.id("member_lastname"), lastName);
-        // driver.findElement(By.id("member_lastname")).sendKeys(lastName);
-
     }
 
     @When("I enter {string} and {string} in the fields email")
     public void iEnterEmailAndConfirmEmail(String email, String confirmEmail) {
         sendKeys(By.id("member_emailaddress"), email);
-        //driver.findElement(By.id("member_emailaddress")).sendKeys(email);
         sendKeys(By.id("member_confirmemailaddress"), confirmEmail);
-        // driver.findElement(By.id("member_confirmemailaddress")).sendKeys(confirmEmail);
-
     }
 
 
     @When("I enter {string} and {string} in the fields password")
     public void iEnterEmailAndConfirmEmailInTheFieldsPassword(String password, String confirmPassword) {
         sendKeys(By.id("signupunlicenced_password"), password);
-        //  driver.findElement(By.id("signupunlicenced_password")).sendKeys(password);
         sendKeys(By.id("signupunlicenced_confirmpassword"), confirmPassword);
-        //driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys(confirmPassword);
     }
-
 
     @When("I have clicked in the boxes {string} {string} and {string}")
     public void iHaveClickedInTheBoxesTermsAgeAndCodeOfEthics(String terms, String age, String codeOfEthics) {
         if (terms.equals("clicked")) {
             click(By.cssSelector("[for='sign_up_25']"));
-            //driver.findElement(By.cssSelector("[for='sign_up_25']")).click();
         }
         if (age.equals("clicked")) {
             click(By.cssSelector("[for='sign_up_26']"));
-            // driver.findElement(By.cssSelector("[for='sign_up_26']")).click();
         }
         if (codeOfEthics.equals("clicked")) {
             click(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
-            // driver.findElement(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
         }
     }
 
@@ -90,24 +78,19 @@ public class MyStepdefs {
     public void iAmOnThePageWithTitle(String expected) {
         String actual = driver.getTitle();
         assertEquals(expected, actual);
-        System.out.println(expected);
-        System.out.println(actual);
     }
 
     @Then("I confirm that a membership number is displayed")
     public void iConfirmThatAMembershipNumberIsDisplayed() {
-        System.out.println("URL: " + driver.getCurrentUrl());
         String actual = driver.findElement(By.xpath("/html/body/div/div[2]/div/div/h5/following-sibling::h2")).getText();
         assertTrue(!actual.isEmpty());
-        System.out.println(actual);
+        System.out.println("Locker number: " + actual);
     }
 
     @Then("the {string} displays the error {string}")
     public void theFieldDisplaysTheErrorMessage(String field, String expected) {
         String actual = driver.findElement(By.cssSelector(".field-validation-error[data-valmsg-for=" + field + "]")).getText();
         assertEquals(expected, actual);
-        System.out.println(expected);
-        System.out.println(actual);
     }
 
     @After
@@ -132,20 +115,26 @@ public class MyStepdefs {
 
 
 
-/*   @When("I enter registration details")
-    public void i_enter_registration_details() {
-        driver.findElement(By.className("custom-date")).sendKeys("10101990");
-        driver.findElement(By.id("member_firstname")).sendKeys("Anders");
-        driver.findElement(By.id("member_lastname")).sendKeys("Larsson");
-        driver.findElement(By.id("member_emailaddress")).sendKeys("anderslarsson@mail.com");
-        driver.findElement(By.id("member_confirmemailaddress")).sendKeys("anderslarsson@mail.com");
-        driver.findElement(By.id("signupunlicenced_password")).sendKeys("abcd123!");
-        driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("abcd123!");
-        driver.findElement(By.cssSelector("[for='sign_up_25']")).click();
-        driver.findElement(By.cssSelector("[for='sign_up_26']")).click();
-        driver.findElement(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
-        driver.findElement(By.cssSelector("[value='CONFIRM AND JOIN']")).click();
-    }*/
+
+
+
+
+
+
+/*
+ // My locators
+ driver.findElement(By.className("custom-date")).sendKeys("10101990");
+ driver.findElement(By.id("member_firstname")).sendKeys("Anders");
+ driver.findElement(By.id("member_lastname")).sendKeys("Larsson");
+ driver.findElement(By.id("member_emailaddress")).sendKeys("anderslarsson@mail.com");
+ driver.findElement(By.id("member_confirmemailaddress")).sendKeys("anderslarsson@mail.com");
+ driver.findElement(By.id("signupunlicenced_password")).sendKeys("abcd123!");
+ driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("abcd123!");
+ driver.findElement(By.cssSelector("[for='sign_up_25']")).click();
+ driver.findElement(By.cssSelector("[for='sign_up_26']")).click();
+ driver.findElement(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
+ driver.findElement(By.cssSelector("[value='CONFIRM AND JOIN']")).click();
+ */
 
  /*  @Then("I get a message {string}")
     public void iGetAMessage(String expected) {
