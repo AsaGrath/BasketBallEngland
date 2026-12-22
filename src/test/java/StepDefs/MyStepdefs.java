@@ -1,7 +1,6 @@
 package StepDefs;
 
 import io.cucumber.java.After;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -9,7 +8,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -98,24 +96,15 @@ public class MyStepdefs {
 
     @Then("I confirm that a membership number is displayed")
     public void iConfirmThatAMembershipNumberIsDisplayed() {
+        System.out.println("URL: " + driver.getCurrentUrl());
         String actual = driver.findElement(By.xpath("/html/body/div/div[2]/div/div/h5/following-sibling::h2")).getText();
         assertTrue(!actual.isEmpty());
         System.out.println(actual);
-
-
-        // assertEquals(expected, actual);
-        // System.out.println(expected);
-        //System.out.println(actual);
     }
-
-       /* /html/body/div/div[2]/div/div/h5
-              /html/body/div/div[2]/div/div/h5
-              /html/body/div/div[2]/div/div/h5/following-sibling::h2*/
-
 
     @Then("the {string} displays the error {string}")
     public void theFieldDisplaysTheErrorMessage(String field, String expected) {
-        String actual = driver.findElement(By.cssSelector("field-validation-error[data-valmsg-for=" + field)).getText();
+        String actual = driver.findElement(By.cssSelector(".field-validation-error[data-valmsg-for=" + field + "]")).getText();
         assertEquals(expected, actual);
         System.out.println(expected);
         System.out.println(actual);
@@ -126,21 +115,15 @@ public class MyStepdefs {
         driver.quit();
     }
 
-
     private void click(By by) {
-        (new WebDriverWait(driver, Duration.ofSeconds(10))).until(ExpectedConditions.
-                elementToBeClickable(by));
-
+        (new WebDriverWait(driver, Duration.ofSeconds(10))).until(ExpectedConditions.elementToBeClickable(by));
         driver.findElement(by).click();
     }
 
     private void sendKeys(By by, String text) {
         (new WebDriverWait(driver, Duration.ofSeconds(10))).until(ExpectedConditions.visibilityOfElementLocated(by));
-
         driver.findElement(by).sendKeys(text);
     }
-
-
 }
 
 
