@@ -1,6 +1,7 @@
 package StepDefs;
 
 import io.cucumber.java.After;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -12,9 +13,11 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import javax.swing.*;
 import java.time.Duration;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class MyStepdefs {
 
@@ -91,22 +94,28 @@ public class MyStepdefs {
         assertEquals(expected, actual);
         System.out.println(expected);
         System.out.println(actual);
-        //lägg till verifiering och kanske formulera om i så fall
-
     }
 
-    @Then("I confirm the text {string} on the page")
-    public void i_confirm_the_text_on_the_page(String expected) {
-        String actual = driver.findElements(By.className("h2")).getLast().getText();
-        assertEquals(expected, actual);
-        System.out.println(expected);
+    @Then("I confirm that a membership number is displayed")
+    public void iConfirmThatAMembershipNumberIsDisplayed() {
+        String actual = driver.findElement(By.xpath("/html/body/div/div[2]/div/div/h5/following-sibling::h2")).getText();
+        assertTrue(!actual.isEmpty());
         System.out.println(actual);
+
+
+        // assertEquals(expected, actual);
+        // System.out.println(expected);
+        //System.out.println(actual);
     }
+
+       /* /html/body/div/div[2]/div/div/h5
+              /html/body/div/div[2]/div/div/h5
+              /html/body/div/div[2]/div/div/h5/following-sibling::h2*/
 
 
     @Then("the {string} displays the error {string}")
     public void theFieldDisplaysTheErrorMessage(String field, String expected) {
-        String actual = driver.findElement(By.cssSelector(".field-validation-error[data-valmsg-for=" + field)).getText();
+        String actual = driver.findElement(By.cssSelector("field-validation-error[data-valmsg-for=" + field)).getText();
         assertEquals(expected, actual);
         System.out.println(expected);
         System.out.println(actual);

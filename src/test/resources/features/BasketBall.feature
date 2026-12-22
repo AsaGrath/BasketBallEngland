@@ -9,7 +9,7 @@ Feature: BasketBallEngland
     When I have clicked in the boxes "clicked" "clicked" and "clicked"
     When I click in the box Confirm and Join
     Then I am on the page with title "Basketball England Members Area"
-    #Then I confirm the text "THANK YOU FOR CREATING AN ACCOUNT WITH BASKETBALL ENGLAND" on the page
+    Then I confirm that a membership number is displayed
 
 
   Scenario Outline: Create account - missing details
